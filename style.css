@@ -1,0 +1,151 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    min-height: calc(100vh - 60px);
+    padding: 50px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    font-size: 50px;
+    margin-bottom: 40px;
+}
+
+input {
+    padding: 18px;
+    width: 350px;
+    max-width: 65%;
+    font-size: 18px;
+    border: 1px solid gray;
+    border-radius: 10px;
+}
+
+button {
+    padding: 18px 30px;
+    background: #2878e8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1456b5;
+}
+
+#weatherResult {
+    margin-top: 70px;
+}
+
+#cityName {
+    font-size: 38px;
+}
+
+#temperature {
+    font-size: 65px;
+}
+
+#weatherResult p {
+    font-size: 24px;
+    margin: 25px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 25px 12px;
+        min-height: calc(100vh - 24px);
+    }
+
+    input {
+        width: 65%;
+    }
+}
+/* WINTER BACKGROUND */
+body.winter {
+    background: linear-gradient(135deg, #dbeafe, #93c5fd, #e0f2fe);
+    transition: background 1s ease;
+}
+
+/* CONTAINER WINTER BACKGROUND */
+body.winter .container {
+    background: linear-gradient(135deg, #dbeafe, #93c5fd, #e0f2fe);
+    transition: background 1s ease;
+}
+
+body.snowing::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+
+    background-image:
+        radial-gradient(white 2px, transparent 3px),
+        radial-gradient(white 3px, transparent 4px),
+        radial-gradient(white 1px, transparent 2px);
+
+    background-size: 100px 100px, 150px 150px, 200px 200px;
+
+    animation: snowfall 8s linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        background-position: 0 -200px;
+    }
+    to {
+        background-position: 0 400px;
+    }
+}
+body.raining::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+
+    background-image: repeating-linear-gradient(
+        110deg,
+        transparent 0px,
+        transparent 10px,
+        rgba(255,255,255,0.5) 11px,
+        transparent 12px
+    );
+
+    background-size: 30px 60px;
+    animation: rain 0.5s linear infinite;
+}
+
+@keyframes rain {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: -30px 60px;
+    }
+}
